@@ -16,13 +16,13 @@ from xml.sax.saxutils import escape
 
 # Read from the running systems on this date. Update both together.
 FACTS = {
-    "date": "20 Nov 2026",
-    "talos": "1.14.6",
-    "kubernetes": "1.37.2",
+    "date": "6 Dec 2026",
+    "talos": "1.14.7",
+    "kubernetes": "1.37.3",
     "cilium": "1.20.5",
     "argocd": "3.6",
     "pve": "9.2",
-    "apps": 37,
+    "apps": 42,
     "pods": 132,
 }
 
@@ -422,7 +422,7 @@ def draw_kubernetes(theme):
                                           "cert-manager", "external-dns · AD DNS", "external-dns · Cloudflare",
                                           "Keycloak · AD single sign-on", "Kyverno"]),
         ("GitOps and secrets", "teal", [f"Argo CD {FACTS['argocd']} · app of apps, {FACTS['apps']} applications",
-                                        "Image Updater", "Renovate", "Vault", "External Secrets"]),
+                                        "Renovate · charts and image digests", "Vault", "External Secrets"]),
         ("Storage and data", "amber", ["democratic-csi · ZFS over iSCSI", "csi-driver-nfs", "csi-driver-smb",
                                        "CloudNativePG · PostgreSQL, 2 instances", "S3 backups on versitygw"]),
         ("Observability", "violet", ["Prometheus", "Alertmanager", "Grafana", "Loki",
