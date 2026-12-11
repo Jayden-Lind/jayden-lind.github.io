@@ -6,7 +6,7 @@ sitemap: false
 render_with_liquid: false
 ---
 
-Last updated: 9 November 2026
+Last updated: 11 December 2026
 
 Porthole is an app for iPhone and iPad for browsing and managing Kubernetes clusters. It is made
 by LINDS, an independent developer ("I" below). This page explains what happens to your
@@ -29,6 +29,12 @@ information when you use it.
   password). These are kept in the iOS keychain, which encrypts them and only makes them
   available while your device is unlocked. They stay on this device: they aren't synced through
   iCloud Keychain and don't move to a new device.
+- **What you pin and open in each cluster.** The resource types and objects you pin to a
+  cluster's home screen, the last ten objects you opened in it, the namespaces you starred and
+  the namespace you last chose. They name things in your cluster (an object's type, namespace
+  and name, never its contents), so they are kept with the cluster in the iOS keychain in the
+  same way: only on this device, never synced through iCloud Keychain, and deleted when you
+  delete the cluster. Resetting the demo cluster clears its own.
 - **Amazon Web Services (AWS) sign-ins**, if you reach an Amazon EKS cluster by signing in to
   AWS. For an access key: the key ID, its secret and, for temporary keys, the session token. For
   AWS IAM Identity Center: the start URL and region, the registration AWS gives Porthole on your
@@ -36,8 +42,22 @@ information when you use it.
   you give the sign-in and the identity AWS reports for it (its ARN, which includes your AWS
   account number). They are kept in the keychain in the same way. The short-lived credentials
   and cluster tokens Porthole makes from them are only ever kept in memory.
-- **Settings**, such as the appearance you chose and whether the app lock is on, in the app's
-  own preferences on the device.
+- **Settings**, such as the appearance you chose, whether the app lock is on, the order you
+  sort each kind of list in, and whether logs show timestamps and wrap lines, in the app's own
+  preferences on the device. So are which cluster each window last showed, and the dates of
+  the first day and the latest three days on which you opened a cluster of your own, which
+  decide when Porthole may ask whether you would rate it.
+- **Diagnostics**, to help work out a problem you report. Porthole notes on your device what
+  happens when it connects to a cluster or signs in to a cloud: for example that a cluster
+  answered and which version of Kubernetes it runs, that a request for a list of pods was
+  refused with "403 Forbidden", or that a sign-in had expired. It keeps the last 500 of these
+  notes, and a summary of the last 8 crash and performance reports that iOS gives the app
+  through Apple's MetricKit. The notes never hold credentials, Secret values, logs, shell
+  contents, or the contents of what Porthole sends to or receives from a cluster. They are kept
+  in a file that is left out of backups and encrypted while your device is locked, and the same
+  notes go to your device's own system log with names hidden. Nothing leaves your device unless
+  you copy or share the report in Settings → About → Diagnostics, which replaces the names of
+  clusters, servers, namespaces and objects with stand-ins unless you choose to include them.
 - **The demo cluster.** "Try the Demo Cluster" starts a simulated cluster inside the app. Its
   sample data is made up, is kept in memory, and is discarded when you reset it or the app
   closes. It never uses the network.
@@ -84,8 +104,9 @@ forwarded.
 Porthole's actions for Siri and the Shortcuts app (Open Cluster, Show Problems, Open Kubernetes
 Object, Cluster Health, Scale Workload and Restart Workload) run in Porthole, on your device. To
 answer one, Porthole reads from your cluster as it does when you open it. It keeps nothing for
-them: the clusters and objects it offers are looked up when you ask, and nothing about your
-clusters is stored outside the app. What you say to Siri, and what Siri shows or says in reply,
+them: the clusters and objects it offers are looked up when you ask, starting with the objects
+you pinned or opened lately in the app, and nothing about your clusters is stored outside the
+app. What you say to Siri, and what Siri shows or says in reply,
 such as a cluster's name and how many of its pods are healthy, is handled by Apple under Apple's
 privacy policy.
 
@@ -107,17 +128,26 @@ Apple may show me crash reports and usage statistics in App Store Connect. They 
 not from Porthole, and they describe the app and the device, for example where a crash happened,
 not your clusters or credentials.
 
+Porthole may ask whether you would rate it, and Settings → About has **Rate Porthole**. A rating
+or review is given to Apple, through the App Store, and is public there under the name you use
+on the App Store.
+
 ## Removing your information
 
 - To remove a cluster and its credentials, swipe it in the cluster list and choose **Delete**.
-  An AWS sign-in can serve several clusters, so it stays until you delete it yourself.
+  What you pinned, opened and starred in it goes with it. An AWS sign-in can serve several
+  clusters, so it stays until you delete it yourself.
+- **Pins and recents**: swipe a pin on the cluster's home screen to unpin it, and **Clear
+  Recents** empties that list.
 - **AWS sign-ins** are in Settings → AWS Sign-Ins. **Sign Out** deletes an IAM Identity Center
   sign-in's tokens from this device and asks AWS to end the session; **Delete Sign-In** removes
   the sign-in altogether, an access key included. An access key stays valid in AWS until you
   deactivate it in IAM.
+- **Diagnostics**: **Clear Diagnostics…** in Settings → About → Diagnostics deletes the notes
+  and crash summaries from this device. Deleting the app deletes them too.
 - Deleting the app removes its settings. iOS can keep an app's keychain items after the app is
   deleted, so delete your clusters and AWS sign-ins in Porthole first if you want to be sure
-  their credentials are gone. If you install Porthole again, it first removes anything an
+  their credentials, and what you pinned in them, are gone. If you install Porthole again, it first removes anything an
   earlier installation left in the keychain.
 
 Because I don't hold any of your information, there is nothing for me to send you, correct or

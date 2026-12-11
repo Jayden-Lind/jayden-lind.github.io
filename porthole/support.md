@@ -16,6 +16,9 @@ rather than a few hours.
 
 It helps to include:
 
+- the diagnostics report: in Settings → About → Diagnostics, tap **Share**, or **Copy** and paste
+  it into your email. It replaces the names of your clusters, servers, namespaces and objects
+  with stand-ins unless you turn on **Include Names**, and it never holds credentials
 - the version, from Settings → About in the app
 - your device and its iOS or iPadOS version
 - what you did, what you expected, and what happened instead, with the exact error message
@@ -78,6 +81,9 @@ needs another cloud provider's command-line tool or credential plugin, such as `
 doesn't allow, so Porthole lists such a context but can't add it. For those clusters, use a
 kubeconfig with a token or a client certificate instead: for example, create a ServiceAccount and
 use its token.
+
+A kubeconfig's `proxy-url` isn't used yet: Porthole connects to the server directly, and says so
+when you import such a context and when connecting to it fails.
 
 ### How do I add an Amazon EKS cluster?
 
@@ -205,6 +211,18 @@ the namespace chosen at the top or in all of them, and shows the newest matches 
 `-l app=web` finds objects by label instead. Types you aren't allowed to list are skipped, and
 Porthole says how many.
 
+### Can I keep the things I check often at hand?
+
+Yes. Touch and hold a resource type on a cluster's home screen, or an object in a list, and
+choose **Pin**; on an object's page, Pin is in the **Actions** menu. Pins head the cluster's home
+screen, with each object's status; drag one to move it, and swipe it to unpin. **Recents**, below
+them, lists the last ten objects you opened, with **Clear Recents** at its end. To keep a
+namespace at the top of the namespace menu, choose it, then **Star** it in the same menu.
+
+Porthole also opens each cluster in the namespace you last chose there, sorts each kind of list
+the way you last sorted it, and keeps the log viewer's Timestamps and Wrap Lines as you left
+them. Pins and recents stay on your device and go when you delete the cluster.
+
 ### Can I use Porthole with Siri or Shortcuts?
 
 Yes, in English. Try "Check my cluster in Porthole" or "What's broken in Porthole"; Siri asks
@@ -216,6 +234,8 @@ Object, Cluster Health, Scale Workload and Restart Workload.
 - **Show Problems** opens the cluster's unhealthy pods, in every namespace.
 - **Scale Workload** and **Restart Workload** change nothing themselves: they open Porthole on the
   Scale sheet or the Restart question for you to confirm. A cluster marked read-only refuses them.
+
+Open Kubernetes Object suggests what you pinned and opened lately first.
 
 While the app lock is on, they say "Porthole is locked" and do nothing else. The demo cluster
 can be chosen once it is in your cluster list.
@@ -243,6 +263,15 @@ iOS suspends apps shortly after they leave the screen, and a port forward stops 
 Use Porthole's own browser to open what you forwarded, or on iPad put the other app beside
 Porthole.
 
+### What is in the diagnostics report?
+
+Settings → About → Diagnostics shows it. Porthole notes what happens when it connects to a
+cluster or signs in to a cloud, such as a cluster's Kubernetes version, a request that was
+refused with "403 Forbidden", or a sign-in that expired, and keeps the last 500 notes with
+summaries of the crash and performance reports iOS gives it. It never holds credentials, Secret
+values, logs or shell contents, and it stays on your device unless you share it. **Clear
+Diagnostics…** deletes it.
+
 ### Why can't I change anything in a cluster?
 
 It may be marked read-only. Porthole then changes nothing in the cluster and opens no shells or
@@ -253,7 +282,8 @@ may not allow the change; the cluster's own access rules decide that.
 
 ### How do I remove my data?
 
-Swipe a cluster in the list and choose **Delete** to remove it and its credentials. AWS sign-ins
+Swipe a cluster in the list and choose **Delete** to remove it and its credentials, along with
+what you pinned, opened and starred in it. AWS sign-ins
 can serve several clusters, so delete them in Settings → AWS Sign-Ins. iOS can keep an app's
 keychain items after the app is deleted, so delete your clusters and AWS sign-ins first if you
 are removing Porthole. If you install it again, it first removes anything an earlier
