@@ -82,6 +82,13 @@ plays only while you do a puzzle, and waits while something else is playing.
 That is a feature of iPadOS. To have every app fill the screen, open the iPad's own Settings, then
 **Multitasking & Gestures**, and choose **Full Screen Apps**.
 
+### Why did I see a message about my age range?
+
+In some places the law requires apps to ask your device for it. Apple may then say that your age range
+was shared with Simply Jigsaw. Most people never see such a message. The puzzles are the same whatever
+your age is, and the app doesn't keep the answer. The [privacy policy](/jigsaw/privacy/#age-ranges)
+says more.
+
 ### Where do the photos come from?
 
 They are free to use: in the public domain, or given to it by the people who took them. Each

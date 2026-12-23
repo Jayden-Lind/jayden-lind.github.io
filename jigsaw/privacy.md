@@ -30,6 +30,9 @@ developer ("I" below). This page explains what happens to your information when 
   the first screen, and the date you added it. The copies don't include the place where the photo
   was taken. Your original isn't changed.
 - **Your settings**, such as whether the hint button is shown.
+- **A date**, only if the law where you live has the app ask for your age range (see
+  [Age ranges](#age-ranges)). It stops the app from asking again: for a year if there
+  was no answer, and for good once there was one.
 - **A few small notes for iCloud**: a random code that tells it when a different Apple Account is
   being used, and the date if that happens; and a dated note for each puzzle you have cleared (see
   [Removing your information](#removing-your-information)).
@@ -48,11 +51,21 @@ That part of iCloud is run by Apple under Apple's privacy policy, and I can't se
 decide what uses iCloud in your device's Settings, under your name and then **iCloud**. Without it
 the app works just the same, and your progress stays on the device.
 
+## Age ranges
+
+In some places the law requires apps to ask for an age range, such as "18 or over", even an app like
+this one that is the same for everyone. Your device knows whether such a law covers you. Only then does
+Simply Jigsaw ask your device for the range. Your device may check with Apple, and may tell you, in
+Apple's words, that your age range was shared with Simply Jigsaw.
+
+The app does nothing with the answer. It isn't looked at, kept or sent to me or anyone else, and the
+app never learns your date of birth. The game is the same whatever the answer is, or if there is none.
+
 ## What Simply Jigsaw connects to
 
-Nothing but iCloud, and that is done by the system on your device. All the photos and sounds that
-come with the app are inside it, so it works without the internet. If a photo you choose is stored
-in iCloud Photos, your device fetches it from there first.
+Nothing but iCloud and, for [age ranges](#age-ranges), Apple. Your device's own system does both. All
+the photos and sounds that come with the app are inside it, so it works without the internet. If a photo
+you choose is stored in iCloud Photos, your device fetches it from there first.
 
 Simply Jigsaw doesn't use your location, contacts, camera, microphone or health data. It doesn't
 send notifications.
